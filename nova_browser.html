@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d18">
+<title>NOVA — Modern Browser</title>
+<style>
+:root{--bg:#080c16;--panel:#111827;--panel2:#172235;--line:#26334a;--text:#edf3ff;--muted:#91a0b8;--accent:#7c5cff;--cyan:#34d9ff;--shadow:0 18px 55px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#26336a 0,transparent 42%),var(--bg);color:var(--text);font:15px Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;color:inherit}.top{height:66px;display:flex;align-items:center;gap:15px;padding:0 22px;border-bottom:1px solid #ffffff12;background:#090e1acc;backdrop-filter:blur(18px);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:2px;font-size:17px}.logo{width:35px;height:35px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--cyan));display:grid;place-items:center;box-shadow:0 0 25px #7c5cff55}.logo svg{width:23px}
+.tabs{display:flex;gap:7px;overflow:auto;flex:1}.tab{border:1px solid transparent;background:#ffffff08;border-radius:10px;padding:9px 13px;color:var(--muted);white-space:nowrap}.tab.active{background:var(--panel2);border-color:var(--line);color:var(--text)}.top-actions{display:flex;gap:8px}
+.iconbtn,.btn{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:9px 12px}.iconbtn:hover,.btn:hover{border-color:var(--accent);background:#1b2540}
+main{max-width:1100px;margin:0 auto;padding:44px 24px 60px}.hero{text-align:center;padding:34px 0 26px}.hero-logo{width:74px;height:74px;border-radius:25px;margin:0 auto 18px;display:grid;place-items:center;background:linear-gradient(140deg,#7655ff,#27d8ed);box-shadow:0 12px 45px #6b56ff55}.hero-logo svg{width:47px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:3px}.hero h1{font-size:clamp(35px,6vw,58px);letter-spacing:-2px;margin:10px 0 8px}.gradient{background:linear-gradient(90deg,#fff,#a5a2ff,#65e5ff);color:transparent;background-clip:text}.sub{color:var(--muted);margin:0 0 28px}
+.searchbox{max-width:760px;margin:auto;display:flex;align-items:center;gap:12px;padding:9px 11px 9px 17px;border:1px solid #6573a255;background:#111a2b;border-radius:18px;box-shadow:var(--shadow),0 0 0 5px #7c5cff0b}.searchbox:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px #7c5cff25}.searchbox input{background:transparent;border:0;outline:0;color:var(--text);width:100%;min-width:0;padding:10px 0;font-size:16px}.searchbox button{border:0;border-radius:12px;padding:12px 18px;background:linear-gradient(110deg,var(--accent),#367be9);font-weight:750}
+.engines{display:flex;justify-content:center;gap:8px;margin:13px auto 0;color:var(--muted);font-size:12px}.engine{padding:5px 10px;border:1px solid var(--line);border-radius:20px;background:#ffffff06;cursor:pointer}.engine.selected{color:#d9d1ff;border-color:#8a75ff;background:#7c5cff22}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:34px 0 14px}.section-head h2{font-size:14px;letter-spacing:1px;text-transform:uppercase;color:#cbd6ec;margin:0}.muted{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.tile{border:1px solid var(--line);background:linear-gradient(145deg,#151f32,#101827);border-radius:16px;padding:17px;text-align:left;min-height:105px;transition:.18s}.tile:hover{transform:translateY(-3px);border-color:#7c5cff99}.tile-icon{width:34px;height:34px;border-radius:11px;background:#ffffff12;display:grid;place-items:center;font-weight:800;margin-bottom:12px}.tile strong{display:block;font-size:14px}.tile small{color:var(--muted)}
+.lower{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{border:1px solid var(--line);background:#111a29cc;border-radius:17px;padding:18px;min-height:145px}.panel h3{font-size:13px;margin:0 0 13px;color:#d8e1f3}.empty{color:var(--muted);font-size:13px;padding:10px 0}.item{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid #ffffff0c;font-size:13px;gap:10px}.item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.item button{background:none;border:0;color:var(--muted)}
+footer{text-align:center;color:#64738e;font-size:11px;padding:28px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#202d45;border:1px solid var(--line);padding:10px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1}
+body.light{--bg:#eef2fb;--panel:#fff;--panel2:#e4eafa;--line:#d2daeb;--text:#172039;--muted:#65718b;background:radial-gradient(ellipse at 50% -20%,#d9d7ff 0,transparent 45%),var(--bg)}body.light .top{background:#f4f6fcdd;border-color:#d2daeb}body.light .searchbox{background:#fff}body.light .tile,body.light .panel{background:#ffffffd9}
+@media(max-width:700px){.top{padding:0 12px;gap:9px}.brand{font-size:14px}.tabs{max-width:38vw}.top-actions .hide-mobile{display:none}main{padding:28px 15px 40px}.grid{grid-template-columns:repeat(2,1fr)}.lower{grid-template-columns:1fr}.hero{padding-top:28px}.hero h1{letter-spacing:-1px}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><div class="logo"><svg viewBox="0 0 32 32" fill="none"><path d="M16 3 28 25H4L16 3Z" stroke="white" stroke-width="2.5" stroke-linejoin="round"/><path d="m16 12 7 13H9l7-13Z" fill="white" fill-opacity=".25"/><circle cx="16" cy="21" r="2.2" fill="white"/></svg></div>NOVA</div>
+ <div class="tabs" id="tabs"><button class="tab active">New tab</button></div>
+ <div class="top-actions"><button class="iconbtn hide-mobile" title="New tab" onclick="newTab()">＋</button><button class="iconbtn" title="Toggle light/dark" onclick="toggleTheme()">◐</button><button class="iconbtn" title="Bookmarks" onclick="showBookmarks()">☆</button></div>
+</header>
+<main>
+ <section class="hero">
+  <div class="hero-logo"><svg viewBox="0 0 48 48" fill="none"><path d="M24 4 44 41H4L24 4Z" stroke="white" stroke-width="3.2" stroke-linejoin="round"/><path d="m24 18 12 23H12l12-23Z" fill="white" fill-opacity=".22"/><circle cx="24" cy="34" r="3" fill="white"/></svg></div>
+  <div class="eyebrow">YOUR WEB. YOUR WAY.</div><h1>Explore beyond <span class="gradient">limits.</span></h1><p class="sub">A cleaner, faster-feeling space for everything you do online.</p>
+  <form class="searchbox" id="searchForm"><span>⌕</span><input id="query" autocomplete="off" placeholder="Search the web or enter a website..." aria-label="Search the web or enter a website"><button type="submit">Explore ↗</button></form>
+  <div class="engines"><span>Search with</span><span class="engine selected" data-engine="google">Google</span><span class="engine" data-engine="bing">Bing</span><span class="engine" data-engine="duck">DuckDuckGo</span></div>
+ </section>
+ <div class="section-head"><h2>Quick access</h2><span class="muted">Your favorite destinations</span></div>
+ <section class="grid" id="shortcuts">
+  <button class="tile" data-url="https://www.youtube.com"><div class="tile-icon">▶</div><strong>YouTube</strong><small>Videos & creators</small></button>
+  <button class="tile" data-url="https://www.roblox.com"><div class="tile-icon">◇</div><strong>Roblox</strong><small>Games & experiences</small></button>
+  <button class="tile" data-url="https://www.google.com"><div class="tile-icon">G</div><strong>Google</strong><small>Search anything</small></button>
+  <button class="tile" data-url="https://www.wikipedia.org"><div class="tile-icon">W</div><strong>Wikipedia</strong><small>Knowledge hub</small></button>
+ </section>
+ <div class="section-head"><h2>Workspace</h2><span class="muted">Saved on this device</span></div>
+ <section class="lower">
+  <div class="panel"><h3>☆ Bookmarks <button style="float:right;background:none;border:0;color:var(--muted)" onclick="showBookmarks()">View all</button></h3><div id="bookmarkList" class="empty">Save a page with the ☆ button after searching.</div></div>
+  <div class="panel"><h3>◷ Recent activity <button style="float:right;background:none;border:0;color:var(--muted)" onclick="clearHistory()">Clear</button></h3><div id="historyList" class="empty">Your recent searches will appear here.</div></div>
+ </section>
+</main>
+<footer>NOVA BROWSER CONCEPT · Lightweight start page · Your saved data stays in this browser</footer>
+<div class="toast" id="toast"></div>
+<script>
+let engine='google',tabs=1,bookmarks=JSON.parse(localStorage.getItem('nova-bookmarks')||'[]'),historyItems=JSON.parse(localStorage.getItem('nova-history')||'[]'),lastUrl='';
+const $=id=>document.getElementById(id);
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2100)}
+function normalize(q){q=q.trim();if(!q)return '';if(/^https?:\/\//i.test(q))return q;if(/^[\w-]+(\.[\w-]+)+([/:?#].*)?$/i.test(q)&&!q.includes(' '))return 'https://'+q;return ({google:'https://www.google.com/search?q=',bing:'https://www.bing.com/search?q=',duck:'https://duckduckgo.com/?q='})[engine]+encodeURIComponent(q)}
+function navigate(url,label){lastUrl=url;window.open(url,'_blank','noopener');historyItems.unshift({url,label:label||url,time:Date.now()});historyItems=historyItems.slice(0,12);localStorage.setItem('nova-history',JSON.stringify(historyItems));render();toast('Opened in a new browser tab')}
+$('searchForm').addEventListener('submit',e=>{e.preventDefault();let q=$('query').value;let u=normalize(q);if(u)navigate(u,q)});
+document.querySelectorAll('.engine').forEach(el=>el.addEventListener('click',()=>{engine=el.dataset.engine;document.querySelectorAll('.engine').forEach(x=>x.classList.toggle('selected',x===el))}));
+document.querySelectorAll('.tile').forEach(el=>el.addEventListener('click',()=>navigate(el.dataset.url,el.querySelector('strong').textContent)));
+function newTab(){tabs++;let b=document.createElement('button');b.className='tab';b.textContent='New tab '+tabs;b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('query').focus()};$('tabs').appendChild(b);b.click();$('query').focus()}
+function toggleTheme(){document.body.classList.toggle('light');localStorage.setItem('nova-light',document.body.classList.contains('light'))}
+if(localStorage.getItem('nova-light')==='true')document.body.classList.add('light');
+function saveBookmark(){if(!lastUrl){toast('Search for a page first');return}if(!bookmarks.some(x=>x.url===lastUrl)){bookmarks.unshift({url:lastUrl,label:lastUrl});localStorage.setItem('nova-bookmarks',JSON.stringify(bookmarks));render();toast('Bookmark saved')}}
+function showBookmarks(){if(lastUrl){saveBookmark()}else toast('Search for a page first, then save it')}
+function clearHistory(){historyItems=[];localStorage.setItem('nova-history','[]');render();toast('Recent activity cleared')}
+function render(){let b=$('bookmarkList'),h=$('historyList');b.innerHTML='';h.innerHTML='';if(!bookmarks.length)b.textContent='No bookmarks saved yet.';bookmarks.slice(0,4).forEach(x=>{let d=document.createElement('div');d.className='item';let s=document.createElement('span');s.textContent=x.label;s.title=x.url;s.onclick=()=>navigate(x.url,x.label);let r=document.createElement('button');r.textContent='×';r.onclick=()=>{bookmarks=bookmarks.filter(y=>y.url!==x.url);localStorage.setItem('nova-bookmarks',JSON.stringify(bookmarks));render()};d.append(s,r);b.append(d)});if(!historyItems.length)h.textContent='Your recent searches will appear here.';historyItems.slice(0,4).forEach(x=>{let d=document.createElement('div');d.className='item';let s=document.createElement('span');s.textContent=x.label;s.title=x.url;s.onclick=()=>navigate(x.url,x.label);d.append(s);h.append(d)})}
+render();
+</script>
+</body></html>
